@@ -100,19 +100,6 @@ English | German (below)
 - No backend required (fully client-side)
 - No external dependencies
 
-### Installation
-
-1. **Download or clone the files**
-   Ensure you have the following 3 files in the same directory:
-   - `index.html`
-   - `styles.css`
-   - `main.js`
-
-2. **Open in browser**
-   Simply double-click `index.html`. No local server is required.
-
-3. **No build process required** - Pure HTML/CSS/JS architecture.
-
 ---
 
 ## 📖 Usage Guide
@@ -179,11 +166,6 @@ English | German (below)
 - **Theme Support**: Dark/Light mode with CSS media queries
 - **State Management**: In-memory JavaScript objects (no persistence)
 
-### Component Structure
-
-##################################
-
-
 ---
 
 ## 🔧 Customization
@@ -244,7 +226,7 @@ Ein umfassendes Governance, Risk & Compliance (GRC) Dashboard für Behörden, ö
 
 ---
 
-## ✨ {#deutsch-features} Features
+## ✨Features
 
 ### Kernfunktionalität
 - **13 Regelwerke** - ISMS, NIS2, DORA, CER, DSA, EU AI Act, IT-Grundschutz, BCMS, ISO 42001, DSGVO, IT-Souveränität, Souveräner Arbeitsplatz, WCAG 2.1
@@ -262,7 +244,7 @@ Ein umfassendes Governance, Risk & Compliance (GRC) Dashboard für Behörden, ö
 
 ---
 
-## 📑 {#deutsch-regulatoriken} Unterstützte Regulatoriken
+## 📑 Unterstützte Regulatoriken
 
 ### EU-Richtlinien & Verordnungen
 | Regelwerk | Geltungsbereich | KPIs | Version |
@@ -293,7 +275,7 @@ Ein umfassendes Governance, Risk & Compliance (GRC) Dashboard für Behörden, ö
 
 ---
 
-## 🚀 {#deutsch-quickstart} Schnelleinstieg
+## 🚀 Schnelleinstieg
 
 ### Anforderungen
 - Moderner Browser (Chrome 90+, Firefox 88+, Safari 14+, Edge 90+)
@@ -312,7 +294,7 @@ Ein umfassendes Governance, Risk & Compliance (GRC) Dashboard für Behörden, ö
 
 ---
 
-## 📖 {#deutsch-bedienung} Bedienungsanleitung
+## 📖 Bedienungsanleitung
 
 ### Navigation
 1. **Seitennavigation**
@@ -338,14 +320,14 @@ Ein umfassendes Governance, Risk & Compliance (GRC) Dashboard für Behörden, ö
 
 ---
 
-## 📊 {#deutsch-kpi} KPI-Referenz
+## 📊 KPI-Referenz
 
 ### Alle 13 Regelwerke mit 60+ KPIs
 [Siehe Dashboard oder main.js Datei für vollständige KPI-Matrix]
 
 ---
 
-## 🏗️ {#deutsch-architektur} Architektur
+## 🏗️ Architektur
 
 ### Technologie-Stack
 - **Frontend**: HTML5, CSS3, Vanilla JavaScript (ES6+)
