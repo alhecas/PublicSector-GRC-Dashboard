@@ -8,20 +8,6 @@ English | German (below)
 
 ---
 
-## 📋 Table of Contents
-
-- [Features](#features)
-- [Supported Regulations](#supported-regulations)
-- [Screenshots](#screenshots)
-- [Quick Start](#quick-start)
-- [Usage Guide](#usage-guide)
-- [KPI Reference](#kpi-reference)
-- [Architecture](#architecture)
-- [Contributing](#contributing)
-- [License](#license)
-
----
-
 ## ✨ Features
 
 ### Core Capabilities
@@ -211,21 +197,6 @@ Report issues on GitHub with:
 Ein umfassendes Governance, Risk & Compliance (GRC) Dashboard für Behörden, öffentliche Einrichtungen und regulierte Organisationen, die mehrere EU- und deutsche Regelwerke verwalten.
 
 ---
-
-## 📋 Inhaltsverzeichnis
-
-- [Features](#deutsch-features)
-- [Unterstützte Regulatoriken](#deutsch-regulatoriken)
-- [Screenshots](#deutsch-screenshots)
-- [Schnelleinstieg](#deutsch-quickstart)
-- [Bedienungsanleitung](#deutsch-bedienung)
-- [KPI-Referenz](#deutsch-kpi)
-- [Architektur](#deutsch-architektur)
-- [Mitwirkende](#deutsch-contributing)
-- [Lizenz](#deutsch-lizenz)
-
----
-
 ## ✨Features
 
 ### Kernfunktionalität
