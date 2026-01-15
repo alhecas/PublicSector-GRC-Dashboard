@@ -107,7 +107,7 @@ const REGULATIONS = {
     ]},
     nis2: { name: 'NIS2 Richtlinie', short: 'NIS2', compliance: 68, target: 95, owner: 'CISO', governance: 'Quarterly Review', kpis: [
         { id: 'nis2_detection', name: 'Mean Detection Time', value: 3.2, unit: 'Min', target: '<5 min', status: 'good', regulation: 'NIS2 Art. 23 - Detektion' },
-        { id: 'nis2_crisis', name: 'Krisenmanagemantplan Aktualität', value: 78, unit: '%', target: '>90%', status: 'warning', regulation: 'NIS2 Art. 21 - Plans' },
+        { id: 'nis2_crisis', name: 'Krisenmanagementplan Aktualität', value: 78, unit: '%', target: '>90%', status: 'warning', regulation: 'NIS2 Art. 21 - Plans' },
         { id: 'nis2_supply', name: 'Third-Party-Risikobewertungen', value: 72, unit: '%', target: '>85%', status: 'warning', regulation: 'NIS2 Art. 28 - Third-party' },
         { id: 'nis2_reporting', name: 'Incidents an ENISA gemeldet', value: 85, unit: '%', target: '>95%', status: 'warning', regulation: 'NIS2 Art. 19 - Meldepflicht' },
         { id: 'nis2_audit', name: 'Annual Audit Completion', value: 82, unit: '%', target: '>95%', status: 'warning', regulation: 'NIS2 Art. 20 - Audits' }
