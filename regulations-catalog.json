@@ -1,0 +1,1166 @@
+{
+  "schemaVersion": "2.0.0",
+  "lastUpdated": "2026-12-07",
+  "profiles": {
+    "all": {
+      "label": "Alle Sektoren (Gesamtübersicht)",
+      "description": "Zeigt sämtliche 16 EU- und deutschen Regelwerke inklusive Spezialregularien."
+    },
+    "bund": {
+      "label": "Bundesbehörde / Bundesverwaltung",
+      "description": "Fokus auf § 29 BSIG, BSI-Standard 300-1 (GS++), Deutschland-Stack, NOOTS/XÖV, eIDAS 2.0, EU AI Act und BITV 2.0."
+    },
+    "land": {
+      "label": "Landesbehörde / Landesbetrieb",
+      "description": "Fokus auf Landes-IT-Sicherheitsgesetze, Grundschutz++, Deutschland-Stack, Registermodernisierung (NOOTS) und eIDAS 2.0."
+    },
+    "kommune": {
+      "label": "Kommune / Kommunale IT-Dienstleister",
+      "description": "Fokus auf Basis-/Standard-Absicherung, GS++ Blaupausen, XÖV/NOOTS-Anbindung, EUDI-Wallet-Akzeptanz (ab 01/2027) und openDesk."
+    },
+    "kritis": {
+      "label": "KRITIS / Öffentliche Unternehmen (Stadtwerke, Kliniken)",
+      "description": "Fokus auf NIS2/BSIG (§§ 30, 32, 38), CER/KRITIS-Dachgesetz, ISO 27001:2022, BCMS und CRA/SBOM."
+    },
+    "finanz": {
+      "label": "Öffentlicher Finanzsektor (Förderbanken, Sparkassen)",
+      "description": "Inklusive DORA (VO (EU) 2022/2554), PQC/CBOM, NIS2/BSIG und eIDAS 2.0."
+    }
+  },
+  "sharedControls": [
+    {
+      "id": "CTRL-IAM-01",
+      "name": "Phishing-resistente Multi-Faktor-Authentifizierung (MFA / FIDO2)",
+      "domain": "Identity & Access Management",
+      "description": "Flächendeckender Einsatz starker MFA für privilegierte und reguläre Behördenkonten.",
+      "linkedKpis": ["isms_access", "bsi300_iam", "nis2_hygiene"]
+    },
+    {
+      "id": "CTRL-VULN-01",
+      "name": "Risikobasiertes Schwachstellen- und Patch-Management (SLA)",
+      "domain": "Operations & Vulnerability Management",
+      "description": "Fristgerechte Behebung kritischer Schwachstellen (KEV / CVSS >= 9.0) gemäß BSI OPS.1.1.3 und TR-03185.",
+      "linkedKpis": ["isms_vulnerability", "itg_patch", "cra_vuln_handling"]
+    },
+    {
+      "id": "CTRL-SBOM-01",
+      "name": "Maschinenlesbare SBOM-Pipeline (CycloneDX >= 1.6 / SPDX >= 3.0.1)",
+      "domain": "Supply Chain & DevSecOps",
+      "description": "Lückenlose Erstellung und Prüfung von Software Bills of Materials inkl. VEX nach BSI TR-03183-2.",
+      "linkedKpis": ["cra_sbom_coverage", "nis2_supply", "dstack_opencode"]
+    },
+    {
+      "id": "CTRL-CRYPTO-01",
+      "name": "Krypto-Inventar (CBOM) & Post-Quanten-Kryptografie-Migration",
+      "domain": "Cryptography & Sovereignty",
+      "description": "Automatisierte Erfassung aller Zertifikate/Algorithmen (CBOM) und Umstellung auf hybride PQC nach BSI TR-02102-1.",
+      "linkedKpis": ["pqc_cbom_inventory", "pqc_hybrid_tls", "nis2_crypto"]
+    },
+    {
+      "id": "CTRL-INC-01",
+      "name": "Mehrstufiger Incident-Response- & BSI-Meldeprozess (24h / 72h)",
+      "domain": "Incident Management",
+      "description": "Einhaltung der gesetzlichen Meldefristen an das BSI (§ 32 BSIG) und CSIRT-Reaktionszeiten.",
+      "linkedKpis": ["isms_incident", "nis2_reporting", "cra_24h_reporting", "dora_incident_response"]
+    },
+    {
+      "id": "CTRL-BCM-01",
+      "name": "Business Impact Analyse (BIA) & Disaster-Recovery-Übungen",
+      "domain": "Business Continuity & Resilience",
+      "description": "Regelmäßige Wiederanlauftests für kritische Fachverfahren nach BSI-Standard 200-4 und ISO 22301.",
+      "linkedKpis": ["bcms_testing", "dora_testing", "cer_testing", "itg_bcm"]
+    },
+    {
+      "id": "CTRL-AI-01",
+      "name": "KI-Register & Grundrechte-Folgenabschätzung (FRIA nach Art. 27 AI Act)",
+      "domain": "AI Governance",
+      "description": "Klassifizierung aller KI-Systeme, Durchführung der FRIA für Behörden und Aufbau eines AIMS nach ISO 42001.",
+      "linkedKpis": ["ai_fria", "ai_classification", "iso42001_risk"]
+    },
+    {
+      "id": "CTRL-INTEROP-01",
+      "name": "XÖV-3.0-Standardisierung & NOOTS-Anbindung (XNachweis)",
+      "domain": "Interoperability & Core Registers",
+      "description": "Konformitätsgeprüfte XÖV-Schnittstellen (KoSIT Validator) und Anbindung an das Nationale Once-Only-Technical-System.",
+      "linkedKpis": ["xoev_xnachweis", "dstack_standards", "eidas_relying_party"]
+    }
+  ],
+  "regulations": {
+    "bsi_300_1": {
+      "name": "BSI-Standard 300-1 (IT-Grundschutz++)",
+      "short": "GS++ (300-1)",
+      "category": "DE-Standard (Neu 2026/2027)",
+      "version": "v1.0 (Zertifizierung ab 01/2027)",
+      "authority": "BSI (§ 44 BSIG)",
+      "profiles": ["all", "bund", "land", "kommune", "kritis"],
+      "target": 90,
+      "owner": "ISB / CISO",
+      "governance": "Monatlicher PDCA-Zyklus (GS++)",
+      "implementationSteps": [
+        "Phase 1: Scope-Definition & Auswahl passender GS++-Blaupausen für Behördenprozesse",
+        "Phase 2: Import des Anwenderkatalogs GS++ aus der Stand-der-Technik-Bibliothek (OSCAL-Format)",
+        "Phase 3: Umsetzung der 20 Praktiken auf Sicherheitsniveau normal-SdT (implizite Risikobetrachtung)",
+        "Phase 4: Ergänzende Risikobetrachtung nach BSI 300-1 für erhöhten Schutzbedarf durchführen",
+        "Phase 5: Vorbereitung der ISO-27001-kompatiblen GS++-Zertifizierung (ab 01.01.2027, Übergang bis 2031)"
+      ],
+      "kpis": [
+        {
+          "id": "bsi300_oscal",
+          "name": "OSCAL-Integration (Stand-der-Technik-Bibliothek)",
+          "value": 65,
+          "unit": "%",
+          "targetValue": 90,
+          "direction": "higher_is_better",
+          "warningThreshold": 15,
+          "criticalThreshold": 25,
+          "regulation": "BSI-Standard 300-1 Kap. 3 - Maschinenlesbarer Anwenderkatalog (OSCAL)",
+          "controlId": null
+        },
+        {
+          "id": "bsi300_practices",
+          "name": "Abdeckung der 20 GS++-Praktiken (normal-SdT)",
+          "value": 74,
+          "unit": "%",
+          "targetValue": 95,
+          "direction": "higher_is_better",
+          "warningThreshold": 10,
+          "criticalThreshold": 25,
+          "regulation": "BSI Anwenderkatalog GS++ (~1.000 Anforderungen in 20 Praktiken)",
+          "controlId": null
+        },
+        {
+          "id": "bsi300_blueprints",
+          "name": "Behörden-Blaupausen parametrisiert",
+          "value": 70,
+          "unit": "%",
+          "targetValue": 90,
+          "direction": "higher_is_better",
+          "warningThreshold": 15,
+          "criticalThreshold": 25,
+          "regulation": "BSI-Standard 300-1 Kap. 3.5 - Anwendungsspezifische Blaupausen",
+          "controlId": null
+        },
+        {
+          "id": "bsi300_iam",
+          "name": "Praktik Berechtigungsmanagement & MFA",
+          "value": 85,
+          "unit": "%",
+          "targetValue": 95,
+          "direction": "higher_is_better",
+          "warningThreshold": 10,
+          "criticalThreshold": 20,
+          "regulation": "GS++ Praktik Berechtigung & Identität (kompatibel zu ISO 27001 A.8.5)",
+          "controlId": "CTRL-IAM-01"
+        },
+        {
+          "id": "bsi300_risk",
+          "name": "Delta-Risikoanalyse für erhöhten Schutzbedarf",
+          "value": 62,
+          "unit": "%",
+          "targetValue": 90,
+          "direction": "higher_is_better",
+          "warningThreshold": 15,
+          "criticalThreshold": 25,
+          "regulation": "BSI-Standard 300-1 - Risikobetrachtung oberhalb normal-SdT",
+          "controlId": null
+        }
+      ]
+    },
+    "nis2_bsig": {
+      "name": "NIS2 & BSIG-neu (NIS2UmsuCG)",
+      "short": "NIS2 / BSIG",
+      "category": "EU/DE-Gesetz (In Kraft seit 12/2025)",
+      "version": "BGBl. 2025 I Nr. 301",
+      "authority": "BSI",
+      "profiles": ["all", "bund", "land", "kritis", "finanz"],
+      "target": 95,
+      "owner": "Behördenleitung / CISO",
+      "governance": "Pflichtüberwachung nach § 38 BSIG",
+      "implementationSteps": [
+        "Phase 1: Betroffenheitsprüfung (§§ 28, 29 BSIG) und Registrierung im BSI-MUK-Portal (§ 33 BSIG)",
+        "Phase 2: Geschäftsleitungsschulung und Überwachungsnachweis nach § 38 BSIG etablieren",
+        "Phase 3: Zehn Mindestmaßnahmen nach § 30 Abs. 2 BSIG (inkl. Lieferkette & Krypto) umsetzen",
+        "Phase 4: Dreistufigen BSI-Meldeprozess (24h Frühwarnung, 72h Meldung, 30d Abschluss nach § 32 BSIG) testen",
+        "Phase 5: Nachweisprüfungen und Bußgeldprävention (§ 65 BSIG) im Audit-Trail verankern"
+      ],
+      "kpis": [
+        {
+          "id": "nis2_mgmt_training",
+          "name": "Leitungsschulung & Überwachung (§ 38 BSIG)",
+          "value": 78,
+          "unit": "%",
+          "targetValue": 100,
+          "direction": "higher_is_better",
+          "warningThreshold": 10,
+          "criticalThreshold": 20,
+          "regulation": "§ 38 Abs. 1-3 BSIG (Nicht delegierbare Leitungsverantwortung)",
+          "controlId": null
+        },
+        {
+          "id": "nis2_reporting",
+          "name": "BSI-Frühwarnung bei Vorfällen (SLA <24h)",
+          "value": 92,
+          "unit": "%",
+          "targetValue": 98,
+          "direction": "higher_is_better",
+          "warningThreshold": 8,
+          "criticalThreshold": 15,
+          "regulation": "§ 32 Abs. 1 Nr. 1 BSIG / Art. 23 NIS2 (Meldung an das BSI)",
+          "controlId": "CTRL-INC-01"
+        },
+        {
+          "id": "nis2_supply",
+          "name": "Lieferkettensicherheit & SBOM-Prüfung",
+          "value": 64,
+          "unit": "%",
+          "targetValue": 90,
+          "direction": "higher_is_better",
+          "warningThreshold": 15,
+          "criticalThreshold": 25,
+          "regulation": "§ 30 Abs. 2 Nr. 4 BSIG / Art. 21 Abs. 2 lit. d NIS2",
+          "controlId": "CTRL-SBOM-01"
+        },
+        {
+          "id": "nis2_crypto",
+          "name": "Kryptografie-Konzept & Multi-Faktor-Schutz",
+          "value": 70,
+          "unit": "%",
+          "targetValue": 95,
+          "direction": "higher_is_better",
+          "warningThreshold": 12,
+          "criticalThreshold": 25,
+          "regulation": "§ 30 Abs. 2 Nr. 8 & 10 BSIG (Kryptografie & MFA)",
+          "controlId": "CTRL-CRYPTO-01"
+        },
+        {
+          "id": "nis2_hygiene",
+          "name": "Cyberhygiene & Phishing-resistente MFA",
+          "value": 85,
+          "unit": "%",
+          "targetValue": 95,
+          "direction": "higher_is_better",
+          "warningThreshold": 10,
+          "criticalThreshold": 20,
+          "regulation": "§ 30 Abs. 2 Nr. 7 & 10 BSIG",
+          "controlId": "CTRL-IAM-01"
+        }
+      ]
+    },
+    "cra_sbom": {
+      "name": "EU Cyber Resilience Act & SBOM (TR-03183)",
+      "short": "CRA / SBOM",
+      "category": "EU-VO & BSI-TR (Meldepflicht 09/2026)",
+      "version": "VO (EU) 2024/2847 / TR-03183-2 v2.1",
+      "authority": "BSI / EU",
+      "profiles": ["all", "bund", "land", "kommune", "kritis", "finanz"],
+      "target": 90,
+      "owner": "DevSecOps / IT-Beschaffung",
+      "governance": "Release-Gate & EVB-IT Vergabeprüfung",
+      "implementationSteps": [
+        "Phase 1: Eigenentwicklungen und beschaffte IT-Produkte nach CRA-Klassen (Standard, Wichtig I/II, Kritisch) inventarisieren",
+        "Phase 2: Automatisierte SBOM-Generierung nach BSI TR-03183-2 (CycloneDX >= 1.6 / SPDX >= 3.0.1) in CI/CD einbinden",
+        "Phase 3: EVB-IT-Ausschreibungen um verbindliche SBOM-, VEX- und Patch-SLA-Forderungen (BSI TR-03185) ergänzen",
+        "Phase 4: 24h-Meldeprozess für aktiv ausgenutzte Schwachstellen nach Art. 14 CRA (Pflicht ab 11.09.2026) aufsetzen",
+        "Phase 5: Rekursive Abhängigkeitsprüfung und kontinuierliches Vulnerability-Exploitability-Tracking (VEX) betreiben"
+      ],
+      "kpis": [
+        {
+          "id": "cra_sbom_coverage",
+          "name": "SBOM-Abdeckung nach BSI TR-03183-2 (CycloneDX/SPDX)",
+          "value": 58,
+          "unit": "%",
+          "targetValue": 95,
+          "direction": "higher_is_better",
+          "warningThreshold": 15,
+          "criticalThreshold": 30,
+          "regulation": "BSI TR-03183-2 v2.1 / CRA Anhang I Teil II Nr. 1",
+          "controlId": "CTRL-SBOM-01"
+        },
+        {
+          "id": "cra_24h_reporting",
+          "name": "24h-Meldung aktiv ausgenutzter Schwachstellen",
+          "value": 88,
+          "unit": "%",
+          "targetValue": 98,
+          "direction": "higher_is_better",
+          "warningThreshold": 10,
+          "criticalThreshold": 20,
+          "regulation": "CRA Art. 14 Abs. 1 & 2 (Verbindlich ab 11.09.2026)",
+          "controlId": "CTRL-INC-01"
+        },
+        {
+          "id": "cra_vex",
+          "name": "VEX-gestützte Triage transitiver Abhängigkeiten",
+          "value": 52,
+          "unit": "%",
+          "targetValue": 85,
+          "direction": "higher_is_better",
+          "warningThreshold": 15,
+          "criticalThreshold": 30,
+          "regulation": "BSI TR-03183-2 (Vulnerability Exploitability eXchange)",
+          "controlId": null
+        },
+        {
+          "id": "cra_procurement",
+          "name": "EVB-IT-Neuverträge mit SBOM-/TR-03185-Klausel",
+          "value": 64,
+          "unit": "%",
+          "targetValue": 90,
+          "direction": "higher_is_better",
+          "warningThreshold": 15,
+          "criticalThreshold": 25,
+          "regulation": "BSI TR-03185 & § 30 Abs. 2 Nr. 4 BSIG",
+          "controlId": null
+        },
+        {
+          "id": "cra_vuln_handling",
+          "name": "Kritische Produkt-Schwachstellen gepatcht (SLA)",
+          "value": 81,
+          "unit": "%",
+          "targetValue": 95,
+          "direction": "higher_is_better",
+          "warningThreshold": 10,
+          "criticalThreshold": 20,
+          "regulation": "CRA Anhang I Teil II Nr. 2-8 / BSI TR-03185",
+          "controlId": "CTRL-VULN-01"
+        }
+      ]
+    },
+    "pqc_cbom": {
+      "name": "Post-Quanten-Kryptografie & CBOM (TR-02102)",
+      "short": "PQC / CBOM",
+      "category": "BSI-TR & C5:2026 (Migrationspfad 2026-2031)",
+      "version": "BSI TR-02102-1 / C5:2026 CRY",
+      "authority": "BSI / BMDS / BMI",
+      "profiles": ["all", "bund", "land", "kritis", "finanz"],
+      "target": 85,
+      "owner": "Krypto-Beauftragter / IT-Architektur",
+      "governance": "Quartalsweises Krypto-Board",
+      "implementationSteps": [
+        "Phase 1: Automatisiertes Krypto-Inventar (CBOM in CycloneDX) über alle TLS-, VPN-, PKI- und Fachverfahren hinweg erstellen",
+        "Phase 2: Verwundbare asymmetrische Verfahren (RSA-2048, klassisches ECDH ohne Hybrid-PQC) mit Schutzbedarf >2031 („Store Now, Decrypt Later“) priorisieren",
+        "Phase 3: Krypto-Agilität in Architekturen und Beschaffungen verankern (Austauschbarkeit von Algorithmen ohne Code-Umbau)",
+        "Phase 4: Hybride Schlüsselaustauschverfahren (z. B. ECDH + ML-KEM / Kyber nach BSI TR-02102-1) für externe Schnittstellen aktivieren",
+        "Phase 5: Laufende CBOM-Prüfung in CI/CD-Pipelines und Cloud-Audits (BSI C5:2026 Domäne CRY) verankern"
+      ],
+      "kpis": [
+        {
+          "id": "pqc_cbom_inventory",
+          "name": "Maschinenlesbare CBOM-Abdeckung (Zertifikate & Algorithmen)",
+          "value": 48,
+          "unit": "%",
+          "targetValue": 90,
+          "direction": "higher_is_better",
+          "warningThreshold": 15,
+          "criticalThreshold": 30,
+          "regulation": "BSI C5:2026 Domäne CRY & PQC-Migrationsleitlinie (BMI/BMDS/BSI)",
+          "controlId": "CTRL-CRYPTO-01"
+        },
+        {
+          "id": "pqc_hybrid_tls",
+          "name": "Externe Schnittstellen mit Hybrid-PQC (TLS 1.3 + ML-KEM)",
+          "value": 42,
+          "unit": "%",
+          "targetValue": 85,
+          "direction": "higher_is_better",
+          "warningThreshold": 15,
+          "criticalThreshold": 30,
+          "regulation": "BSI TR-02102-1 & TR-02102-2 (Hybride PQC-Verfahren)",
+          "controlId": "CTRL-CRYPTO-01"
+        },
+        {
+          "id": "pqc_agility",
+          "name": "Fachverfahren mit nachgewiesener Krypto-Agilität",
+          "value": 55,
+          "unit": "%",
+          "targetValue": 85,
+          "direction": "higher_is_better",
+          "warningThreshold": 15,
+          "criticalThreshold": 25,
+          "regulation": "BSI Leitfaden Migration zu Post-Quanten-Kryptografie",
+          "controlId": null
+        },
+        {
+          "id": "pqc_legacy_crypto",
+          "name": "Anteil abgekündigter Legacy-Krypto (ohne PQC-Pfad)",
+          "value": 18,
+          "unit": "%",
+          "targetValue": 5,
+          "direction": "lower_is_better",
+          "warningThreshold": 5,
+          "criticalThreshold": 12,
+          "regulation": "BSI TR-02102-1 Auslaufszenario 2031 (Ziel: <5%)",
+          "controlId": null
+        }
+      ]
+    },
+    "d_stack": {
+      "name": "Deutschland-Stack, DVC & Digitale Souveränität",
+      "short": "D-Stack / SouvIT",
+      "category": "IT-Planungsrat (Beschluss B-2026/03-IT)",
+      "version": "Stand 2026 (BMDS / IT-PLR / ZenDiS)",
+      "authority": "IT-Planungsrat / BMDS / ZenDiS",
+      "profiles": ["all", "bund", "land", "kommune"],
+      "target": 85,
+      "owner": "CIO / Enterprise Architecture",
+      "governance": "Föderales Architektur- & Souveränitäts-Board",
+      "implementationSteps": [
+        "Phase 1: Bestandsaufnahme gegen das initiale Portfolio und die verbindlichen Standards des Deutschland-Stacks (B-2026/03-IT)",
+        "Phase 2: Anbindung an zentrale D-Stack-Basisdienste (BundID/EUDI, Zahlungsabwicklung, Postfach) und Deutsche Verwaltungscloud (DVC)",
+        "Phase 3: Rollout des souveränen Arbeitsplatzes (openDesk via ZenDiS) zur Reduktion proprietärer Lock-in-Risiken",
+        "Phase 4: Bereitstellung und Nachnutzung von Verwaltungssoftware über openCode und den Marktplatz Deutschland Digital",
+        "Phase 5: Kontinuierliches Cloud-Switching- und Exit-Testing gemäß EU Data Act und DVC-Standards"
+      ],
+      "kpis": [
+        {
+          "id": "dstack_standards",
+          "name": "Konformität zu D-Stack-Plattformkern & Standards",
+          "value": 66,
+          "unit": "%",
+          "targetValue": 90,
+          "direction": "higher_is_better",
+          "warningThreshold": 15,
+          "criticalThreshold": 25,
+          "regulation": "IT-Planungsrat Beschluss B-2026/03-IT (Deutschland-Stack Standards)",
+          "controlId": "CTRL-INTEROP-01"
+        },
+        {
+          "id": "dstack_dvc",
+          "name": "Workloads in Deutscher Verwaltungscloud (DVC / SCS)",
+          "value": 62,
+          "unit": "%",
+          "targetValue": 85,
+          "direction": "higher_is_better",
+          "warningThreshold": 15,
+          "criticalThreshold": 25,
+          "regulation": "IT-PLR Beschluss 2024/42 & Marktplatz Deutschland Digital (03/2026)",
+          "controlId": null
+        },
+        {
+          "id": "dstack_opendesk",
+          "name": "Souveräner Arbeitsplatz (openDesk / OSS-Adoption)",
+          "value": 54,
+          "unit": "%",
+          "targetValue": 80,
+          "direction": "higher_is_better",
+          "warningThreshold": 15,
+          "criticalThreshold": 25,
+          "regulation": "ZenDiS openDesk / Souveräner Arbeitsplatz Bund & Länder",
+          "controlId": null
+        },
+        {
+          "id": "dstack_opencode",
+          "name": "Eigenentwicklungen auf openCode inkl. SBOM",
+          "value": 58,
+          "unit": "%",
+          "targetValue": 90,
+          "direction": "higher_is_better",
+          "warningThreshold": 15,
+          "criticalThreshold": 30,
+          "regulation": "ZenDiS openCode Richtlinien & Public Money, Public Code",
+          "controlId": "CTRL-SBOM-01"
+        },
+        {
+          "id": "dstack_lockin",
+          "name": "Abhängigkeitsquote von einzelnen Hyperscalern",
+          "value": 34,
+          "unit": "%",
+          "targetValue": 20,
+          "direction": "lower_is_better",
+          "warningThreshold": 8,
+          "criticalThreshold": 15,
+          "regulation": "EU Data Act (Cloud Switching) & DVC Multi-Vendor-Strategie (<20%)",
+          "controlId": null
+        }
+      ]
+    },
+    "xoev_noots": {
+      "name": "XÖV 3.0, NOOTS & Registermodernisierung",
+      "short": "XÖV / NOOTS",
+      "category": "Föderale Interoperabilität (Flächenanschluss ab Q4/2026)",
+      "version": "XÖV 3.0.1 / XNachweis 1.4",
+      "authority": "KoSIT / BVA / FITKO",
+      "profiles": ["all", "bund", "land", "kommune"],
+      "target": 90,
+      "owner": "Registermodernisierung / OZG-Koordination",
+      "governance": "Monatliches Register- & XÖV-Board",
+      "implementationSteps": [
+        "Phase 1: Register- und Fachverfahren-Inventarisierung nach Registermodernisierungsgesetz (RegMoG) und Anlage-Registern",
+        "Phase 2: Umsetzung der XÖV-3.0-Spezifikationen und automatisierte Prüfung mittels KoSIT Validator in der CI-Pipeline",
+        "Phase 3: Implementierung der XNachweis-Schnittstelle und Anbindung an das Nationale Once-Only-Technical-System (NOOTS)",
+        "Phase 4: Integration der IDNr-Zuordnung (IDNrG) und Anbindung an das Datenschutzcockpit (XDatenschutzcockpit)",
+        "Phase 5: Produktivbetrieb für OZG-2.0-Leistungen und grenzüberschreitendes EU-OOTS (SDG-VO)"
+      ],
+      "kpis": [
+        {
+          "id": "xoev_xnachweis",
+          "name": "Register mit produktiver XNachweis-/NOOTS-Schnittstelle",
+          "value": 58,
+          "unit": "%",
+          "targetValue": 90,
+          "direction": "higher_is_better",
+          "warningThreshold": 15,
+          "criticalThreshold": 30,
+          "regulation": "RegMoG / BVA & KoSIT Standard XNachweis (NOOTS-Anschlussbedingung)",
+          "controlId": "CTRL-INTEROP-01"
+        },
+        {
+          "id": "xoev_validator",
+          "name": "XÖV-Nachrichten mit fehlerfreier KoSIT-Validator-Prüfung",
+          "value": 86,
+          "unit": "%",
+          "targetValue": 98,
+          "direction": "higher_is_better",
+          "warningThreshold": 8,
+          "criticalThreshold": 18,
+          "regulation": "XÖV-Handbuch 3.0.1 & KoSIT Validator Konformitätsprüfung",
+          "controlId": null
+        },
+        {
+          "id": "xoev_privacy_cockpit",
+          "name": "Anbindung an das Datenschutzcockpit (XDatenschutzcockpit)",
+          "value": 52,
+          "unit": "%",
+          "targetValue": 95,
+          "direction": "higher_is_better",
+          "warningThreshold": 15,
+          "criticalThreshold": 30,
+          "regulation": "§ 10 RegMoG - Transparenz über Nachweisabrufe im NOOTS",
+          "controlId": null
+        },
+        {
+          "id": "xoev_erechnung",
+          "name": "E-Rechnung & Beschaffung nach XRechnung / Peppol",
+          "value": 91,
+          "unit": "%",
+          "targetValue": 98,
+          "direction": "higher_is_better",
+          "warningThreshold": 8,
+          "criticalThreshold": 15,
+          "regulation": "E-Rechnungsverordnung (ERechV) / KoSIT XRechnung",
+          "controlId": null
+        }
+      ]
+    },
+    "eidas_wallet": {
+      "name": "eIDAS 2.0 & EUDI-Wallet Akzeptanzpflicht (d-you)",
+      "short": "eIDAS 2.0 / Wallet",
+      "category": "EU-VO & DIdG (Akzeptanzpflicht ab 01/2027)",
+      "version": "VO (EU) 2024/1183 / DIdG 10/2026",
+      "authority": "BMDS / BSI / BNetzA",
+      "profiles": ["all", "bund", "land", "kommune", "finanz"],
+      "target": 95,
+      "owner": "E-Government / IAM-Leitung",
+      "governance": "Zweiwöchentlicher Wallet-Readiness-Lenkungskreis",
+      "implementationSteps": [
+        "Phase 1: Online-Verwaltungsleistungen mit elektronischer Identifizierungspflicht nach Art. 5f Abs. 1 eIDAS 2.0 erfassen",
+        "Phase 2: Registrierung der Behörde als Relying Party (Verwender) gemäß Durchführungsverordnung (EU) 2025/848",
+        "Phase 3: Technische Anbindung der Fachverfahren (über BundID / D-Stack-Identitätsdienst) an die deutsche EUDI-Wallet „d-you“",
+        "Phase 4: Prüfung und Ausstellung elektronischer Attributsnachweise (PID & QEAA/EAA) vorbereiten",
+        "Phase 5: Produktivsetzung zur gesetzlichen Akzeptanzfrist (02.01.2027 für öffentliche Stellen in DE)"
+      ],
+      "kpis": [
+        {
+          "id": "eidas_relying_party",
+          "name": "Online-Dienste mit EUDI-Wallet-Akzeptanz (d-you Ready)",
+          "value": 60,
+          "unit": "%",
+          "targetValue": 95,
+          "direction": "higher_is_better",
+          "warningThreshold": 15,
+          "criticalThreshold": 30,
+          "regulation": "Art. 5f Abs. 1 VO (EU) 2024/1183 & Digitale-Identitäten-Gesetz (Pflicht ab 02.01.2027)",
+          "controlId": "CTRL-INTEROP-01"
+        },
+        {
+          "id": "eidas_rp_registration",
+          "name": "Relying-Party-Registrierung & Datensparsamkeits-Profil",
+          "value": 68,
+          "unit": "%",
+          "targetValue": 100,
+          "direction": "higher_is_better",
+          "warningThreshold": 15,
+          "criticalThreshold": 30,
+          "regulation": "Art. 5b eIDAS 2.0 & Durchführungs-VO (EU) 2025/848",
+          "controlId": null
+        },
+        {
+          "id": "eidas_eaa",
+          "name": "Fähigkeit zur Prüfung elektronischer Attribute (EAA/QEAA)",
+          "value": 54,
+          "unit": "%",
+          "targetValue": 90,
+          "direction": "higher_is_better",
+          "warningThreshold": 15,
+          "criticalThreshold": 30,
+          "regulation": "Art. 45b-45h eIDAS 2.0 (Elektronische Attributsbescheinigungen)",
+          "controlId": null
+        }
+      ]
+    },
+    "eu_ai_act": {
+      "name": "EU AI Act (KI-Verordnung)",
+      "short": "EU AI Act",
+      "category": "EU-VO (Hochrisiko-Pflichten ab 08/2026)",
+      "version": "VO (EU) 2024/1689",
+      "authority": "EU AI Office / BNetzA / BfDI",
+      "profiles": ["all", "bund", "land", "kommune", "kritis", "finanz"],
+      "target": 90,
+      "owner": "AI Governance / Datenschutz",
+      "governance": "Zweiwöchentliches AI-Compliance-Board",
+      "implementationSteps": [
+        "Phase 1: Vollständiges KI-Verfahrensverzeichnis aufbauen und Systeme nach Art. 5 (Verboten) & Art. 6 / Anhang III (Hochrisiko in Verwaltung/Soziales/Justiz) klassifizieren",
+        "Phase 2: Verpflichtende Grundrechte-Folgenabschätzung (FRIA nach Art. 27 EU AI Act) für alle behördlichen Hochrisiko-KI-Einsätze durchführen",
+        "Phase 3: KI-Kompetenz-Nachweise (Art. 4 AI Act) für Bediener und Entscheider sicherstellen",
+        "Phase 4: Menschliche Aufsicht (Art. 14), Transparenzpflichten (Art. 50) und technische Dokumentation (Art. 11) verankern",
+        "Phase 5: Registrierung in der EU-Datenbank für Hochrisiko-KI-Systeme (Art. 49) und Post-Market-Monitoring"
+      ],
+      "kpis": [
+        {
+          "id": "ai_fria",
+          "name": "Grundrechte-Folgenabschätzung (FRIA) für Behörden-KI",
+          "value": 52,
+          "unit": "%",
+          "targetValue": 100,
+          "direction": "higher_is_better",
+          "warningThreshold": 15,
+          "criticalThreshold": 30,
+          "regulation": "EU AI Act Art. 27 (Obligatorische FRIA für Einrichtungen des öffentlichen Rechts)",
+          "controlId": "CTRL-AI-01"
+        },
+        {
+          "id": "ai_classification",
+          "name": "Klassifizierte KI-Systeme & EU-Datenbank-Registrierung",
+          "value": 68,
+          "unit": "%",
+          "targetValue": 95,
+          "direction": "higher_is_better",
+          "warningThreshold": 15,
+          "criticalThreshold": 25,
+          "regulation": "EU AI Act Art. 6, Anhang III & Art. 49 (Registrierungspflicht für Behörden)",
+          "controlId": "CTRL-AI-01"
+        },
+        {
+          "id": "ai_literacy",
+          "name": "Nachgewiesene KI-Kompetenz der Beschäftigten",
+          "value": 64,
+          "unit": "%",
+          "targetValue": 90,
+          "direction": "higher_is_better",
+          "warningThreshold": 15,
+          "criticalThreshold": 25,
+          "regulation": "EU AI Act Art. 4 (KI-Kompetenzpflicht seit 02.02.2025)",
+          "controlId": null
+        },
+        {
+          "id": "ai_oversight",
+          "name": "Menschliche Aufsicht (Human-in-the-Loop) dokumentiert",
+          "value": 60,
+          "unit": "%",
+          "targetValue": 95,
+          "direction": "higher_is_better",
+          "warningThreshold": 15,
+          "criticalThreshold": 30,
+          "regulation": "EU AI Act Art. 14 & Art. 26 (Pflichten der Betreiber)",
+          "controlId": null
+        }
+      ]
+    },
+    "isms": {
+      "name": "ISMS (ISO/IEC 27001:2022)",
+      "short": "ISO 27001",
+      "category": "Internationaler Standard",
+      "version": "ISO/IEC 27001:2022",
+      "authority": "ISO / BSI",
+      "profiles": ["all", "bund", "land", "kommune", "kritis", "finanz"],
+      "target": 95,
+      "owner": "CISO / ISB",
+      "governance": "Monatliches ISMS-Management-Review",
+      "implementationSteps": [
+        "Phase 1: Gap-Analyse gegen die 93 Controls der ISO/IEC 27001:2022 (Annex A.5 bis A.8) und SoA-Aktualisierung",
+        "Phase 2: Risikobehandlungsplan (RTP) mit den Anforderungen aus § 30 BSIG und BSI 300-1 synchronisieren",
+        "Phase 3: Technische Controls (A.8 Threat Intelligence, Cloud Security A.5.23, ICT Readiness A.5.30) umsetzen",
+        "Phase 4: Rollenbasierte Security-Awareness- und Phishing-Programme durchführen (A.6.3)",
+        "Phase 5: Interne ISMS-Audits und Überwachungsaudit durchführen"
+      ],
+      "kpis": [
+        {
+          "id": "isms_risk",
+          "name": "Aktuelle Risikobewertungen & SoA (2022)",
+          "value": 88,
+          "unit": "%",
+          "targetValue": 95,
+          "direction": "higher_is_better",
+          "warningThreshold": 10,
+          "criticalThreshold": 20,
+          "regulation": "ISO/IEC 27001:2022 Kap. 6.1 & Annex A.5-A.8",
+          "controlId": null
+        },
+        {
+          "id": "isms_incident",
+          "name": "Incident Response SLA eingehalten",
+          "value": 92,
+          "unit": "%",
+          "targetValue": 98,
+          "direction": "higher_is_better",
+          "warningThreshold": 8,
+          "criticalThreshold": 15,
+          "regulation": "ISO/IEC 27001:2022 Annex A.5.24 - A.5.28 (Incident Management)",
+          "controlId": "CTRL-INC-01"
+        },
+        {
+          "id": "isms_access",
+          "name": "MFA-geschützte Konten (Sichere Authentisierung)",
+          "value": 85,
+          "unit": "%",
+          "targetValue": 95,
+          "direction": "higher_is_better",
+          "warningThreshold": 10,
+          "criticalThreshold": 20,
+          "regulation": "ISO/IEC 27001:2022 Annex A.5.15 & A.8.5 (Secure Authentication)",
+          "controlId": "CTRL-IAM-01"
+        },
+        {
+          "id": "isms_vulnerability",
+          "name": "Kritische Schwachstellen im SLA gepatcht",
+          "value": 81,
+          "unit": "%",
+          "targetValue": 92,
+          "direction": "higher_is_better",
+          "warningThreshold": 10,
+          "criticalThreshold": 20,
+          "regulation": "ISO/IEC 27001:2022 Annex A.8.8 (Management of Technical Vulnerabilities)",
+          "controlId": "CTRL-VULN-01"
+        },
+        {
+          "id": "isms_training",
+          "name": "Security-Awareness-Schulungsquote",
+          "value": 79,
+          "unit": "%",
+          "targetValue": 90,
+          "direction": "higher_is_better",
+          "warningThreshold": 10,
+          "criticalThreshold": 20,
+          "regulation": "ISO/IEC 27001:2022 Annex A.6.3 (Information Security Awareness)",
+          "controlId": null
+        }
+      ]
+    },
+    "it_grundschutz": {
+      "name": "IT-Grundschutz Klassisch (BSI 200-1 bis 200-3)",
+      "short": "IT-Grundschutz (200-x)",
+      "category": "DE-Standard (Übergang auf GS++ bis 2031)",
+      "version": "Kompendium Edition 2023 / Übergang",
+      "authority": "BSI",
+      "profiles": ["all", "bund", "land", "kommune", "kritis"],
+      "target": 92,
+      "owner": "ISB (Informationssicherheitsbeauftragter)",
+      "governance": "Quartalsweiser BSI-Basis-/kern-Check",
+      "implementationSteps": [
+        "Phase 1: Bestehende Strukturanalyse, Schutzbedarfsfeststellung und Modellierung nach BSI 200-2 konsolidieren",
+        "Phase 2: Offene Basis- und Standard-Anforderungen aus dem IT-Grundschutz-Kompendium schließen",
+        "Phase 3: Patch- und Änderungsmanagement nach Baustein OPS.1.1.3 sowie Detektion (DER.1) absichern",
+        "Phase 4: Laufende ISO-27001-Zertifikate auf Basis IT-Grundschutz für die Übergangsphase (bis max. 2031) pflegen",
+        "Phase 5: Mapping der bestehenden Informationsverbünde auf BSI-Standard 300-1 (Grundschutz++) vorbereiten"
+      ],
+      "kpis": [
+        {
+          "id": "itg_bausteine",
+          "name": "Umsetzungsgrad Basis- & Standard-Anforderungen",
+          "value": 80,
+          "unit": "%",
+          "targetValue": 95,
+          "direction": "higher_is_better",
+          "warningThreshold": 12,
+          "criticalThreshold": 22,
+          "regulation": "BSI-Standard 200-2 & IT-Grundschutz-Kompendium",
+          "controlId": null
+        },
+        {
+          "id": "itg_patch",
+          "name": "Baustein OPS.1.1.3 (Patch- & Änderungsmanagement)",
+          "value": 81,
+          "unit": "%",
+          "targetValue": 92,
+          "direction": "higher_is_better",
+          "warningThreshold": 10,
+          "criticalThreshold": 20,
+          "regulation": "IT-Grundschutz-Kompendium Baustein OPS.1.1.3",
+          "controlId": "CTRL-VULN-01"
+        },
+        {
+          "id": "itg_bcm",
+          "name": "Notfallvorsorge-Bausteine (DER.4 / BSI 200-4)",
+          "value": 88,
+          "unit": "%",
+          "targetValue": 95,
+          "direction": "higher_is_better",
+          "warningThreshold": 10,
+          "criticalThreshold": 20,
+          "regulation": "BSI-Standard 200-4 & Baustein DER.4",
+          "controlId": "CTRL-BCM-01"
+        },
+        {
+          "id": "itg_audit",
+          "name": "Audit-Readiness bestehender Informationsverbünde",
+          "value": 74,
+          "unit": "%",
+          "targetValue": 90,
+          "direction": "higher_is_better",
+          "warningThreshold": 12,
+          "criticalThreshold": 25,
+          "regulation": "BSI-Zertifizierungsschema (Übergangsfrist bis 2031)",
+          "controlId": null
+        }
+      ]
+    },
+    "bcms": {
+      "name": "BCMS (ISO 22301 & BSI-Standard 200-4)",
+      "short": "BCMS (200-4)",
+      "category": "Notfall- & Kontinuitätsmanagement",
+      "version": "BSI 200-4 / ISO 22301:2019",
+      "authority": "BSI / ISO",
+      "profiles": ["all", "bund", "land", "kommune", "kritis", "finanz"],
+      "target": 95,
+      "owner": "BCM-Beauftragter",
+      "governance": "Halbjährliche Wiederanlauf- & Krisenstabübung",
+      "implementationSteps": [
+        "Phase 1: Business Impact Analyse (BIA) für zeitkritische Verwaltungsleistungen nach BSI-Standard 200-4 durchführen",
+        "Phase 2: RTO (Wiederanlaufzeit) und RPO (max. Datenverlust) je Fachverfahren verbindlich festlegen",
+        "Phase 3: Geschäftsfortführungspläne (BCP) und IT-Wiederanlaufpläne (DRP) aktualisieren",
+        "Phase 4: Realitätsnahe Failover- und Krisenstabsübungen (mind. halbjährlich) durchführen",
+        "Phase 5: Nachkontrolle und Integration in das NIS2-/KRITIS-Resilienzreporting"
+      ],
+      "kpis": [
+        {
+          "id": "bcms_rto",
+          "name": "Einhaltung definierter RTO-Ziele im Test",
+          "value": 92,
+          "unit": "%",
+          "targetValue": 98,
+          "direction": "higher_is_better",
+          "warningThreshold": 8,
+          "criticalThreshold": 15,
+          "regulation": "BSI-Standard 200-4 / ISO 22301 Kap. 8.2.2 (BIA & RTO)",
+          "controlId": null
+        },
+        {
+          "id": "bcms_testing",
+          "name": "DR- & Wiederanlauftests erfolgreich absolviert",
+          "value": 88,
+          "unit": "%",
+          "targetValue": 95,
+          "direction": "higher_is_better",
+          "warningThreshold": 10,
+          "criticalThreshold": 20,
+          "regulation": "BSI-Standard 200-4 Kap. 7 / ISO 22301 Kap. 8.5",
+          "controlId": "CTRL-BCM-01"
+        },
+        {
+          "id": "bcms_rpo",
+          "name": "Unveränderbare (Immutable) Offline-Backups getestet",
+          "value": 86,
+          "unit": "%",
+          "targetValue": 95,
+          "direction": "higher_is_better",
+          "warningThreshold": 10,
+          "criticalThreshold": 20,
+          "regulation": "BSI CON.3 Datensicherungskonzept (RPO-Schutz gegen Ransomware)",
+          "controlId": null
+        }
+      ]
+    },
+    "cer_kritis": {
+      "name": "CER-Richtlinie & KRITIS-Dachgesetz",
+      "short": "CER / KRITIS-DachG",
+      "category": "Physische & Sektorale Resilienz",
+      "version": "RL (EU) 2022/2557 / KRITIS-DachG",
+      "authority": "BBK / BMI",
+      "profiles": ["all", "bund", "land", "kritis"],
+      "target": 90,
+      "owner": "Krisenmanagement / KRITIS-Koordination",
+      "governance": "Quartalsweiser Resilienz-Ausschuss (BBK/BSI)",
+      "implementationSteps": [
+        "Phase 1: Kritische Infrastrukturen und physische Liegenschaften nach KRITIS-Dachgesetz identifizieren",
+        "Phase 2: All-Gefahren-Risikobewertung (Naturgefahren, Sabotage, Stromausfall, Lieferkette) erstellen",
+        "Phase 3: Physische Schutz-, Redundanz- und Notstromkonzepte (72h Autarkie) umsetzen",
+        "Phase 4: Gemeinsame Krisenübungen für Cyber-Physische Szenarien (BSIG + KRITIS-DachG) durchführen",
+        "Phase 5: Meldewege an das BBK und BSI synchronisieren"
+      ],
+      "kpis": [
+        {
+          "id": "cer_risk",
+          "name": "All-Gefahren-Risikobewertungen für kritische Anlagen",
+          "value": 72,
+          "unit": "%",
+          "targetValue": 95,
+          "direction": "higher_is_better",
+          "warningThreshold": 15,
+          "criticalThreshold": 25,
+          "regulation": "CER Art. 12 / KRITIS-Dachgesetz Risikoanalyse",
+          "controlId": null
+        },
+        {
+          "id": "cer_testing",
+          "name": "Physische & Betriebs-Resilienztests abgeschlossen",
+          "value": 88,
+          "unit": "%",
+          "targetValue": 95,
+          "direction": "higher_is_better",
+          "warningThreshold": 10,
+          "criticalThreshold": 20,
+          "regulation": "CER Art. 13 (Resilienzmaßnahmen der Betreiber)",
+          "controlId": "CTRL-BCM-01"
+        },
+        {
+          "id": "cer_power",
+          "name": "Standorte mit geprüfter 72h-Notstromautarkie",
+          "value": 64,
+          "unit": "%",
+          "targetValue": 90,
+          "direction": "higher_is_better",
+          "warningThreshold": 15,
+          "criticalThreshold": 25,
+          "regulation": "BBK KRITIS-Resilienzanforderungen (Notstromversorgung)",
+          "controlId": null
+        }
+      ]
+    },
+    "iso42001": {
+      "name": "ISO/IEC 42001 (KI-Managementsystem)",
+      "short": "ISO 42001",
+      "category": "Internationaler KI-Standard",
+      "version": "ISO/IEC 42001:2023",
+      "authority": "ISO",
+      "profiles": ["all", "bund", "land", "kritis", "finanz"],
+      "target": 85,
+      "owner": "AI Governance Officer",
+      "governance": "Monatliches AIMS-Review",
+      "implementationSteps": [
+        "Phase 1: Anwendungsbereich des AI Management Systems (AIMS) festlegen und mit dem ISMS verzahnen",
+        "Phase 2: KI-Risikomanagement und AI System Impact Assessments nach ISO 42001 Kap. 6.1 etablieren",
+        "Phase 3: Datenqualitäts-, Bias-Prüfungs- und Modell-Lebenszyklus-Kontrollen (Annex A) umsetzen",
+        "Phase 4: Lieferanten- und Drittmodell-Bewertung (GPAI / Foundation Models) dokumentieren",
+        "Phase 5: Internes AIMS-Audit zur Vorbereitung der EU-AI-Act-Konformitätsvermutung"
+      ],
+      "kpis": [
+        {
+          "id": "iso42001_risk",
+          "name": "KI-Systeme mit abgeschlossenem Impact Assessment",
+          "value": 52,
+          "unit": "%",
+          "targetValue": 100,
+          "direction": "higher_is_better",
+          "warningThreshold": 15,
+          "criticalThreshold": 30,
+          "regulation": "ISO/IEC 42001:2023 Kap. 6.1.4 (AI System Impact Assessment)",
+          "controlId": "CTRL-AI-01"
+        },
+        {
+          "id": "iso42001_lifecycle",
+          "name": "Modellvalidierung & Bias-Monitoring im Betrieb",
+          "value": 62,
+          "unit": "%",
+          "targetValue": 90,
+          "direction": "higher_is_better",
+          "warningThreshold": 15,
+          "criticalThreshold": 25,
+          "regulation": "ISO/IEC 42001:2023 Annex A.6 & A.7 (AI System Life Cycle & Data)",
+          "controlId": null
+        },
+        {
+          "id": "iso42001_incident",
+          "name": "KI-Incident-Response-Playbooks getestet",
+          "value": 54,
+          "unit": "%",
+          "targetValue": 85,
+          "direction": "higher_is_better",
+          "warningThreshold": 15,
+          "criticalThreshold": 30,
+          "regulation": "ISO/IEC 42001:2023 Annex A.8",
+          "controlId": null
+        }
+      ]
+    },
+    "dsgvo": {
+      "name": "DSGVO, BDSG & Landesdatenschutzgesetze",
+      "short": "DSGVO / BDSG",
+      "category": "Datenschutzrecht",
+      "version": "VO (EU) 2016/679",
+      "authority": "BfDI / LfDI",
+      "profiles": ["all", "bund", "land", "kommune", "kritis", "finanz"],
+      "target": 95,
+      "owner": "Behördlicher Datenschutzbeauftragter (bDSB)",
+      "governance": "Monatliches Datenschutz-Review",
+      "implementationSteps": [
+        "Phase 1: Verzeichnis von Verarbeitungstätigkeiten (VVT nach Art. 30 DSGVO) für alle Fachverfahren aktualisieren",
+        "Phase 2: Datenschutz-Folgenabschätzungen (DSFA nach Art. 35 DSGVO) mit der KI-FRIA (Art. 27 AI Act) harmonisieren",
+        "Phase 3: Automatisierte Löschkonzepte und Fristen für Auskunftsersuchen (Art. 12-22 DSGVO) absichern",
+        "Phase 4: Auftragsverarbeitungsverträge (Art. 28) auf Drittlandtransfers und Souveränitätsrisiken prüfen",
+        "Phase 5: 72-Stunden-Meldeprozess für Datenpannen (Art. 33 DSGVO) regelmäßig beüben"
+      ],
+      "kpis": [
+        {
+          "id": "dsgvo_dpia",
+          "name": "Vollständigkeitsquote erforderlicher DSFA (Art. 35)",
+          "value": 92,
+          "unit": "%",
+          "targetValue": 98,
+          "direction": "higher_is_better",
+          "warningThreshold": 8,
+          "criticalThreshold": 15,
+          "regulation": "DSGVO Art. 35 (Datenschutz-Folgenabschätzung)",
+          "controlId": null
+        },
+        {
+          "id": "dsgvo_breach",
+          "name": "Datenpannen-Meldung innerhalb der 72h-Frist",
+          "value": 96,
+          "unit": "%",
+          "targetValue": 98,
+          "direction": "higher_is_better",
+          "warningThreshold": 5,
+          "criticalThreshold": 12,
+          "regulation": "DSGVO Art. 33 (Meldung an Aufsichtsbehörde binnen 72h)",
+          "controlId": null
+        },
+        {
+          "id": "dsgvo_rights",
+          "name": "Fristgerechte Bearbeitung von Betroffenenanfragen",
+          "value": 89,
+          "unit": "%",
+          "targetValue": 95,
+          "direction": "higher_is_better",
+          "warningThreshold": 8,
+          "criticalThreshold": 15,
+          "regulation": "DSGVO Art. 12 Abs. 3 & Art. 15-22",
+          "controlId": null
+        }
+      ]
+    },
+    "bitv_wcag": {
+      "name": "BITV 2.0, EN 301 549 & WCAG 2.2",
+      "short": "BITV 2.0 / WCAG",
+      "category": "Digitale Barrierefreiheit (BGG / BITV 2.0)",
+      "version": "BITV 2.0 / EN 301 549 / WCAG 2.2 AA",
+      "authority": "BFIT-Bund / Überwachungsstellen der Länder",
+      "profiles": ["all", "bund", "land", "kommune", "kritis", "finanz"],
+      "target": 95,
+      "owner": "Beauftragte für digitale Barrierefreiheit",
+      "governance": "Monatliches BITV-/Accessibility-Audit",
+      "implementationSteps": [
+        "Phase 1: BITV-Selbstbewertung und EN-301-549-Prüfung für alle Bürgerportale und internen Fachverfahren durchführen",
+        "Phase 2: Tastaturbedienbarkeit (2.1.1), Fokus-Sichtbarkeit (2.4.7 / 2.4.11) und Kontraste (>= 4.5:1) sicherstellen",
+        "Phase 3: Vollständige und aktuelle Barrierefreiheitserklärungen inkl. Feedback-Mechanismus (§ 12b BGG) veröffentlichen",
+        "Phase 4: Barrierefreie PDF/UA-Dokumente und Leichte Sprache / Gebärdensprache gemäß BITV 2.0 § 4 bereitstellen",
+        "Phase 5: Automatisierte Accessibility-Tests in CI/CD sowie Tests mit Menschen mit Behinderungen kombinieren"
+      ],
+      "kpis": [
+        {
+          "id": "wcag_conformance",
+          "name": "BITV 2.0 / EN 301 549 (WCAG 2.2 AA) Konformitätsgrad",
+          "value": 78,
+          "unit": "%",
+          "targetValue": 95,
+          "direction": "higher_is_better",
+          "warningThreshold": 12,
+          "criticalThreshold": 22,
+          "regulation": "§ 3 BITV 2.0 / EN 301 549 / WCAG 2.2 Level AA",
+          "controlId": null
+        },
+        {
+          "id": "wcag_statement",
+          "name": "Verfahren mit aktueller Barrierefreiheitserklärung",
+          "value": 88,
+          "unit": "%",
+          "targetValue": 100,
+          "direction": "higher_is_better",
+          "warningThreshold": 10,
+          "criticalThreshold": 20,
+          "regulation": "§ 12b BGG / § 7 BITV 2.0 (Erklärung zur Barrierefreiheit)",
+          "controlId": null
+        },
+        {
+          "id": "wcag_keyboard",
+          "name": "Vollständige Tastatur- & Screenreader-Bedienbarkeit",
+          "value": 84,
+          "unit": "%",
+          "targetValue": 98,
+          "direction": "higher_is_better",
+          "warningThreshold": 10,
+          "criticalThreshold": 20,
+          "regulation": "WCAG 2.2 Kriterien 1.3.1, 2.1.1, 2.4.7 & 4.1.2",
+          "controlId": null
+        }
+      ]
+    },
+    "dora": {
+      "name": "DORA (Digital Operational Resilience Act)",
+      "short": "DORA (Finanz)",
+      "category": "EU-Finanzsektor (Förderbanken / Sparkassen)",
+      "version": "VO (EU) 2022/2554 (Gilt seit 01/2025)",
+      "authority": "BaFin / EBA / ESAs",
+      "profiles": ["all", "finanz"],
+      "target": 95,
+      "owner": "Chief Risk Officer (CRO)",
+      "governance": "Monatliches IKT-Risikokomitee",
+      "implementationSteps": [
+        "Phase 1: IKT-Risikomanagementrahmen nach Art. 5-16 DORA und RTO/RPO-Gap-Analyse verifizieren",
+        "Phase 2: Informationsregister für alle IKT-Drittdienstleister (Art. 28 Abs. 3 DORA) pflegen und melden",
+        "Phase 3: IKT-Konzentrationsrisiken (<20% je kritischem Drittanbieter) und Exit-Strategien absichern",
+        "Phase 4: Threat-Led Penetration Testing (TLPT nach Art. 26 DORA) und DR-Übungen durchführen",
+        "Phase 5: Harmonisierte IKT-Vorfallsmeldung an die BaFin gemäß technischen Regulierungsstandards (RTS)"
+      ],
+      "kpis": [
+        {
+          "id": "dora_mttr",
+          "name": "Mittlere Wiederherstellungszeit (MTTR kritische IKT)",
+          "value": 2.3,
+          "unit": "h",
+          "targetValue": 1.0,
+          "direction": "lower_is_better",
+          "warningThreshold": 0.3,
+          "criticalThreshold": 1.0,
+          "regulation": "DORA Art. 11 & 17 (Ziel: <= 1.0h; aktueller Wert 130% über Ziel)",
+          "controlId": null
+        },
+        {
+          "id": "dora_incident_response",
+          "name": "IKT-Erstklassifizierungs- & Meldezeit",
+          "value": 92,
+          "unit": "%",
+          "targetValue": 98,
+          "direction": "higher_is_better",
+          "warningThreshold": 8,
+          "criticalThreshold": 15,
+          "regulation": "DORA Art. 17-19 (IKT-Vorfallsmeldung im SLA)",
+          "controlId": "CTRL-INC-01"
+        },
+        {
+          "id": "dora_testing",
+          "name": "Jährliche DR- & Resilienztests abgeschlossen",
+          "value": 88,
+          "unit": "%",
+          "targetValue": 95,
+          "direction": "higher_is_better",
+          "warningThreshold": 10,
+          "criticalThreshold": 20,
+          "regulation": "DORA Art. 24-27 (Testen der digitalen operationalen Resilienz)",
+          "controlId": "CTRL-BCM-01"
+        },
+        {
+          "id": "dora_concentration",
+          "name": "IKT-Drittanbieter-Konzentrationsrisiko",
+          "value": 42,
+          "unit": "%",
+          "targetValue": 20,
+          "direction": "lower_is_better",
+          "warningThreshold": 5,
+          "criticalThreshold": 15,
+          "regulation": "DORA Art. 28 & 29 (IKT-Konzentrationsrisiko; Ziel: <= 20%)",
+          "controlId": null
+        }
+      ]
+    }
+  }
+}
